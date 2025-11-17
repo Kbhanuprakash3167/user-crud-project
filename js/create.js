@@ -28,7 +28,7 @@ userform.addEventListener("submit", async (e) => {
         }).then(out=>out.json())
         .then(res=>{
             alert(res?.msg)
-            window.location.href="/crud-project/index.html";
+            window.location.href="/index.html";
         }).catch(err=> console.error(err?.response?.msg))
     }else{
         console.error("error int the form inputs ");
@@ -44,7 +44,7 @@ function validate(user){
         errName.innerText = "Name is required";
         errName.style.color = "red";
         isvalid=false;
-    } else if(!/^[a-zA-z]{2,20}$/.test(user?.name)){
+    } else if(!/^[a-zA-z ]{2,20}$/.test(user?.name)){
         errName.innerText = "invalid name format";
         errName.style.color = "red";
         isvalid=false;
